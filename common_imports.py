@@ -31,17 +31,19 @@ import seaborn as sns
 import plotly.express as px
 import plotly.graph_objects as go
 
-# Hugging Face & Transformers
-import transformers
+# Hugging Face & Transformers (lazy import to avoid threading issues)
+# import transformers
 
 # Deep learning frameworks
 import torch
+
+torch.set_num_threads(1)
 import torch.nn as nn
 import torch.optim as optim
 import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset, random_split
-import tensorflow as tf
-#import keras
+# import tensorflow as tf
+# import keras
 
 # NLP Libraries
 import tiktoken
@@ -51,13 +53,14 @@ from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer, WordNetLemmatizer
 import spacy
 import sacremoses
-# Diffusers for image generation and stable diffusion
-import diffusers
-from diffusers import StableDiffusionPipeline, DPMSolverMultistepScheduler
 
-# Performance acceleration libraries
-import accelerate
-from accelerate import Accelerator
+# Diffusers for image generation and stable diffusion (commented out to avoid mutex conflicts)
+# import diffusers
+# from diffusers import StableDiffusionPipeline, DPMSolverMultistepScheduler
+
+# Performance acceleration libraries (commented out to avoid mutex conflicts)
+# import accelerate
+# from accelerate import Accelerator
 
 # Hugging Face Hub utilities
 import huggingface_hub
@@ -66,7 +69,14 @@ from huggingface_hub import HfApi, notebook_login
 # Scikit-learn for machine learning
 import sklearn
 from sklearn.model_selection import train_test_split, GridSearchCV, RandomizedSearchCV
-from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, classification_report, confusion_matrix
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    classification_report,
+    confusion_matrix,
+)
 from sklearn.preprocessing import StandardScaler, MinMaxScaler, LabelEncoder
 from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans

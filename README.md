@@ -42,10 +42,10 @@
 
 ### 👾 Currently supported models
 
-* **OpenAI**: o1, o1-preview, o1-mini, gpt-4o, o3-mini
+* **OpenAI**: o1, o1-preview, o1-mini, glm-4.6v, glm-4.7
 * **DeepSeek**: deepseek-chat (deepseek-v3)
 
-To select a specific llm set the flag `--llm-backend="llm_model"` for example `--llm-backend="gpt-4o"` or `--llm-backend="deepseek-chat"`. Please feel free to add a PR supporting new models according to your need!
+To select a specific llm set the flag `--llm-backend="llm_model"` for example `--llm-backend="glm-4.6v"` or `--llm-backend="deepseek-chat"`. Please feel free to add a PR supporting new models according to your need!
 
 ## 🖥️ Installation
 
@@ -107,10 +107,10 @@ In order to add notes, you must modify the task_notes_LLM structure inside of `a
 task-notes:
   plan-formulation:
     - 'You should come up with a plan for only ONE experiment aimed at maximizing performance on the test set of MATH using prompting techniques.'
-    - 'Please use gpt-4o-mini for your experiments'
+    - 'Please use glm-4.6v for your experiments'
     - 'You must evaluate on the entire 500 test questions of MATH'
   data-preparation:
-    - 'Please use gpt-4o-mini for your experiments'
+    - 'Please use glm-4.6v for your experiments'
     - 'You must evaluate on the entire 500 test questions of MATH'
     - 'Here is a sample code you can use to load MATH\nfrom datasets import load_dataset\nMATH_test_set = load_dataset("HuggingFaceH4/MATH-500")["test"]'
 ...

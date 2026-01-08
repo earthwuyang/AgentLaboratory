@@ -50,7 +50,7 @@ def query_qwen(prompt, system, api_key, attempt=0, temperature=0.0):
         return query_qwen(prompt, system, attempt+1)
 
 
-def query_gpt4omini(prompt, system, api_key, attempt=0, temperature=0.0):
+def query_glm_46v(prompt, system, api_key, attempt=0, temperature=0.0):
     try:
         openai_api_key = api_key
         openai.api_key = openai_api_key
@@ -64,12 +64,12 @@ def query_gpt4omini(prompt, system, api_key, attempt=0, temperature=0.0):
                 {"role": "user", "content": prompt}]
         client = OpenAI()
         response = client.chat.completions.create(
-            model="gpt-4o-mini", messages=messages, temperature=temperature).choices[0].message.content.strip()
+            model="glm-4.6v", messages=messages, temperature=temperature).choices[0].message.content.strip()
         return response
     except Exception as e:
         print(f"Query 4o-mini error: {e}")
         if attempt >= 10: return f"Your attempt to inference gemini failed: {e}"
-        return query_gpt4omini(prompt, system, attempt+1)
+        return query_glm_46v(prompt, system, attempt+1)
 
 
 
@@ -86,7 +86,7 @@ def query_gpt4o(prompt, system, api_key, attempt=0, temperature=0.0):
                 {"role": "user", "content": prompt}]
         client = OpenAI()
         response = client.chat.completions.create(
-            model="gpt-4o", messages=messages, temperature=temperature).choices[0].message.content.strip()
+            model="glm-4.6v", messages=messages, temperature=temperature).choices[0].message.content.strip()
         return response
     except Exception as e:
         print(f"Query gpr-4o error: {e}")

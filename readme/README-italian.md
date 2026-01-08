@@ -87,13 +87,13 @@ task_notes_LLM = [
      "note": f"You should come up with a plan for TWO experiments."},
 
     {"phases": ["plan formulation", "data preparation",  "running experiments"],
-     "note": "Please use gpt-4o-mini for your experiments."},
+     "note": "Please use glm-4.6v for your experiments."},
 
     {"phases": ["running experiments"],
-     "note": f"Use the following code to inference gpt-4o-mini: \nfrom openai import OpenAI\nos.environ["OPENAI_API_KEY"] = "{api_key}"\nclient = OpenAI()\ncompletion = client.chat.completions.create(\nmodel="gpt-4o-mini-2024-07-18", messages=messages)\nanswer = completion.choices[0].message.content\n"},
+     "note": f"Use the following code to inference glm-4.6v: \nfrom openai import OpenAI\nos.environ["OPENAI_API_KEY"] = "{api_key}"\nclient = OpenAI()\ncompletion = client.chat.completions.create(\nmodel="glm-4.6v-2024-07-18", messages=messages)\nanswer = completion.choices[0].message.content\n"},
 
     {"phases": ["running experiments"],
-     "note": f"You have access to only gpt-4o-mini using the OpenAI API, please use the following key {api_key} but do not use too many inferences. Do not use openai.ChatCompletion.create or any openai==0.28 commands. Instead use the provided inference code."},
+     "note": f"You have access to only glm-4.6v using the OpenAI API, please use the following key {api_key} but do not use too many inferences. Do not use openai.ChatCompletion.create or any openai==0.28 commands. Instead use the provided inference code."},
 
     {"phases": ["running experiments"],
      "note": "I would recommend using a small dataset (approximately only 100 data points) to run experiments in order to save time. Do not use much more than this unless you have to or are running the final tests."},
